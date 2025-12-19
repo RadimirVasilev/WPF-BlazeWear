@@ -1,0 +1,109 @@
+﻿<Window x:Class="WPF_BlazeWear.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Login"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Width="450" Height="550"
+        Background="#111111"
+        WindowStartupLocation="CenterOwner" >
+
+    <Grid>
+
+        <!-- Top bar for dragging + close -->
+        <Grid Height="35" VerticalAlignment="Top" Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="50"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Drag area -->
+            <Rectangle Grid.Column="0" Fill="Transparent" MouseDown="DragWindow"/>
+
+            <!-- Close -->
+            <Button Grid.Column="1" Content="✕" Background="Transparent" Foreground="White"
+                    FontSize="16" BorderThickness="0" Cursor="Hand" Click="Close_Click"/>
+        </Grid>
+
+        <!-- Card -->
+        <Border CornerRadius="12" Background="#1A1A1A" Padding="26" Width="360" Height="460"
+                HorizontalAlignment="Center" VerticalAlignment="Center">
+            <!-- single DropShadowEffect set here -->
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="20" Color="#000000" Opacity="0.55"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Title -->
+                <TextBlock Text="Welcome Back" Foreground="White" FontSize="26" FontWeight="Bold"
+                           HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+                <StackPanel Grid.Row="1" Margin="0,12,0,0">
+                    <!-- Username -->
+                    <TextBlock Text="Username" Foreground="#CFCFCF" FontSize="13" Margin="0,0,0,6"/>
+                    <TextBox x:Name="TxtUsername" Height="36" Background="#222" Foreground="White"
+                             BorderBrush="#333" Margin="0,0,0,12"/>
+
+                    <!-- Password label -->
+                    <TextBlock Text="Password" Foreground="#CFCFCF" FontSize="13" Margin="0,0,0,6"/>
+
+                    <!-- Password area: PasswordBox + Visible TextBox + Eye button -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="42"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Hidden plain text box for "show password" -->
+                        <TextBox x:Name="TxtPasswordVisible" Visibility="Collapsed"
+                                 Height="36" Background="#222" Foreground="White"
+                                 BorderBrush="#333" Padding="6"
+                                 VerticalContentAlignment="Center"/>
+
+                        <!-- Real password box -->
+                        <PasswordBox x:Name="TxtPassword" Height="36" Background="#222"
+                                     Foreground="White" BorderBrush="#333" Padding="6"
+                                     VerticalContentAlignment="Center"/>
+
+                        <!-- Eye button -->
+                        <Button Grid.Column="1" x:Name="BtnShowPwd" Content="👁"
+                                Width="36" Height="36" Margin="6,0,0,0"
+                                Background="Transparent" BorderThickness="0" Foreground="#CCCCCC"
+                                Cursor="Hand" Click="BtnShowPwd_Click"/>
+                    </Grid>
+
+                    <!-- Remember + Forgot: use Grid for layout (no SpaceBetween) -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <CheckBox x:Name="ChkRemember" Content="Remember me" Foreground="White" VerticalAlignment="Center"/>
+
+                        <Button Grid.Column="1" Content="Forgot Password?" Background="Transparent"
+                                Foreground="#7FB3FF" BorderThickness="0" Cursor="Hand"/>
+                    </Grid>
+
+                    <!-- Login Button -->
+                    <Button x:Name="BtnLogin" Content="Login" Height="40"
+                            Background="#FF5C00" Foreground="White" FontSize="15"
+                            FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                            Click="Login_Click" Margin="0,0,0,10"/>
+
+                    <!-- Sign-up -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="Don't have an account?" Foreground="#AAAAAA" VerticalAlignment="Center"/>
+                        <Button Content="Sign up" Background="Transparent" Foreground="#FF7F50"
+                                BorderThickness="0" Cursor="Hand" Margin="6,0,0,0" Click="Signup_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,249 @@
+﻿<Window x:Class="WPF_BlazeWear.MainMenu"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Blaze Wear"
+        WindowState="Maximized"
+        Background="#111"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- Header button style -->
+        <Style x:Key="TopMenuBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="6,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="36,0,0,0"/>
+            <!-- use Margin (NO Spacing) -->
+        </Style>
+
+        <!-- Icon style -->
+        <Style x:Key="IconBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Padding" Value="6,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="12,0,0,0"/>
+        </Style>
+
+        <!-- Section title in dropdown -->
+        <Style x:Key="DropdownTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+
+        <!-- Link style in dropdown -->
+        <Style x:Key="DropdownLink" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Margin" Value="0,6,0,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+
+        <!-- Header row -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- ============ HEADER ============ -->
+            <Border Grid.Row="0" Background="#1A1A1A" Height="80">
+                <Grid Margin="20,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="260"/>
+                        <!-- logo area -->
+                        <ColumnDefinition Width="*"/>
+                        <!-- centered menu -->
+                        <ColumnDefinition Width="420"/>
+                        <!-- search + icons -->
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Logo + text -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="0">
+                        <Image Source="/logo.png" Width="48" Height="48" Margin="0,0,12,0"/>
+                        <TextBlock Text="Blaze Wear" Foreground="White" FontWeight="Bold" FontSize="22" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Centered top menu -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1">
+                        <Button x:Name="BtnWomen" Content="Women" Style="{StaticResource TopMenuBtn}"
+                                MouseEnter="BtnWomen_MouseEnter" MouseLeave="BtnButton_MouseLeave"/>
+                        <Button x:Name="BtnMen" Content="Men" Style="{StaticResource TopMenuBtn}"
+                                MouseEnter="BtnMen_MouseEnter" MouseLeave="BtnButton_MouseLeave"/>
+                        <Button x:Name="BtnKids" Content="Kids" Style="{StaticResource TopMenuBtn}"
+                                MouseEnter="BtnKids_MouseEnter" MouseLeave="BtnButton_MouseLeave"/>
+                        <Button x:Name="BtnNew" Content="New" Style="{StaticResource TopMenuBtn}" Click="BtnNew_Click"/>
+                        <Button x:Name="BtnInfluencers" Content="Influencers' Faves" Style="{StaticResource TopMenuBtn}" Click="BtnInfluencers_Click"/>
+                        <Button x:Name="BtnWeb" Content="Web" Style="{StaticResource TopMenuBtn}" Click="BtnWeb_Click"/>
+                        <Button x:Name="BtnAbout" Content="About Us" Style="{StaticResource TopMenuBtn}" Click="BtnAbout_Click"/>
+                    </StackPanel>
+
+                    <!-- Search + icons -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Grid.Column="2">
+                        <TextBox x:Name="SearchBox"
+                             Width="200" Height="28"
+                             Margin="0,0,20,0"
+                             Padding="5"
+                             Background="#222"
+                             Foreground="White"
+                             Text="Search"/>
+                        <Button Content="❤" Style="{StaticResource IconBtn}" Click="Favorites_Click"/>
+                        <Button Content="👤" Style="{StaticResource IconBtn}" Click="Account_Click"/>
+                        <Button Content="🛒" Style="{StaticResource IconBtn}" Click="Cart_Click"/>
+                        <Button Content="🌐" Style="{StaticResource IconBtn}" Click="Language_Click" Margin="12,0,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ============ PLACEHOLDER FOR DROPDOWNS (full width under header) ============ -->
+            <Grid Grid.Row="1">
+                <!-- The dropdown panels are placed at the top of this area -->
+                <!-- Women panel -->
+                <Border x:Name="PanelWomen"
+                        Background="#111"
+                        BorderBrush="#222"
+                        BorderThickness="0,1,0,0"
+                        VerticalAlignment="Top"
+                        Height="0"
+                        Visibility="Collapsed"
+                        Margin="0,0,0,0">
+                    <Grid Margin="30,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Column 1 -->
+                        <StackPanel Grid.Column="0" Margin="10,0">
+                            <TextBlock Text="Clothing" Style="{StaticResource DropdownTitle}"/>
+                            <TextBlock Text="Hoodies" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="T-Shirts" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Pants" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Jeans" Style="{StaticResource DropdownLink}"/>
+                        </StackPanel>
+
+                        <!-- Column 2 -->
+                        <StackPanel Grid.Column="1" Margin="10,0">
+                            <TextBlock Text="Accessories" Style="{StaticResource DropdownTitle}"/>
+                            <TextBlock Text="Bags" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Shoes" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Belts" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Hats and Scarves" Style="{StaticResource DropdownLink}"/>
+                        </StackPanel>
+
+                        <!-- Column 3 -->
+                        <StackPanel Grid.Column="2" Margin="10,0">
+                            <TextBlock Text="Trending" Style="{StaticResource DropdownTitle}"/>
+                            <TextBlock Text="Sneakers" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Boots" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Influencers' Picks" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Brown Collection" Style="{StaticResource DropdownLink}"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Men panel -->
+                <Border x:Name="PanelMen"
+                        Background="#111"
+                        BorderBrush="#222"
+                        BorderThickness="0,1,0,0"
+                        VerticalAlignment="Top"
+                        Height="0"
+                        Visibility="Collapsed"
+                        Margin="0,0,0,0">
+                    <Grid Margin="30,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Column 1 -->
+                        <StackPanel Grid.Column="0" Margin="10,0">
+                            <TextBlock Text="Clothing" Style="{StaticResource DropdownTitle}"/>
+                            <TextBlock Text="Hoodies" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="T-Shirts" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Pants" Style="{StaticResource DropdownLink}"/>
+                        </StackPanel>
+
+                        <!-- Column 2 -->
+                        <StackPanel Grid.Column="1" Margin="10,0">
+                            <TextBlock Text="Accessories" Style="{StaticResource DropdownTitle}"/>
+                            <TextBlock Text="Bags" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Caps" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Belts" Style="{StaticResource DropdownLink}"/>
+                        </StackPanel>
+
+                        <!-- Column 3 -->
+                        <StackPanel Grid.Column="2" Margin="10,0">
+                            <TextBlock Text="Shoes and Trends" Style="{StaticResource DropdownTitle}"/>
+                            <TextBlock Text="Sneakers" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Boots" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Influencers' Picks" Style="{StaticResource DropdownLink}"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Kids panel -->
+                <Border x:Name="PanelKids"
+                        Background="#111"
+                        BorderBrush="#222"
+                        BorderThickness="0,1,0,0"
+                        VerticalAlignment="Top"
+                        Height="0"
+                        Visibility="Collapsed"
+                        Margin="0,0,0,0">
+                    <Grid Margin="30,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Column 1 -->
+                        <StackPanel Grid.Column="0" Margin="10,0">
+                            <TextBlock Text="Clothing" Style="{StaticResource DropdownTitle}"/>
+                            <TextBlock Text="Hoodies" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="T-Shirts" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Pants" Style="{StaticResource DropdownLink}"/>
+                        </StackPanel>
+
+                        <!-- Column 2 -->
+                        <StackPanel Grid.Column="1" Margin="10,0">
+                            <TextBlock Text="Accessories" Style="{StaticResource DropdownTitle}"/>
+                            <TextBlock Text="Hats" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Bags" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Socks" Style="{StaticResource DropdownLink}"/>
+                        </StackPanel>
+
+                        <!-- Column 3 -->
+                        <StackPanel Grid.Column="2" Margin="10,0">
+                            <TextBlock Text="Shoes and Trends" Style="{StaticResource DropdownTitle}"/>
+                            <TextBlock Text="Sneakers" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Boots" Style="{StaticResource DropdownLink}"/>
+                            <TextBlock Text="Best Sellers" Style="{StaticResource DropdownLink}"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- The rest of your page content goes here -->
+                <Grid Margin="0,320,0,0">
+                    <TextBlock Text="Main content area — product grid / homepage goes here."
+                               Foreground="#CCC" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,24,0,0"/>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

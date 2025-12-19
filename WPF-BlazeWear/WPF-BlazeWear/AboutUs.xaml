@@ -1,0 +1,132 @@
+﻿<Window x:Class="WPF_BlazeWear.AboutUs"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About Blaze Wear"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        WindowState="Maximized"
+        Background="#121212">
+
+    <Grid>
+
+        <!-- =======================
+         TOP BAR WITH BACK + X
+    ======================== -->
+        <Grid Background="#1A1A1A" Height="60" VerticalAlignment="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="100" />
+            </Grid.ColumnDefinitions>
+
+            <Button Content="← Back"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Margin="20,0,0,0"
+                Background="Transparent"
+                Foreground="White"
+                FontSize="20"
+                BorderBrush="Transparent"
+                Click="Back_Click"/>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,10,0">
+                <Button Content="X"
+                    Width="35"
+                    Height="25"
+                    FontSize="18"
+                    Background="#1A1A1A"
+                    BorderBrush="Transparent"
+                    Foreground="White"
+                    Click="Close_Click"/>
+            </StackPanel>
+        </Grid>
+
+
+        <!-- =======================
+         MAIN ABOUT CONTENT
+    ======================== -->
+        <ScrollViewer Margin="0,70,0,0">
+            <StackPanel Margin="40">
+
+                <!-- HEADER -->
+                <TextBlock Text="About Blaze Wear"
+                       Foreground="White"
+                       FontSize="42"
+                       FontWeight="Bold"
+                       Margin="0,0,0,20"/>
+
+                <!-- SUBTITLE -->
+                <TextBlock Text="Fashion. Identity. Confidence."
+                       Foreground="#AAAAAA"
+                       FontSize="20"
+                       Margin="0,0,0,35"/>
+
+                <!-- SECTION 1 -->
+                <TextBlock Text="Who We Are"
+                       Foreground="White"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Margin="0,0,0,10"/>
+
+                <TextBlock Text="Blaze Wear is a modern clothing brand created by young designers who believe fashion should be bold, expressive, and accessible. We focus on delivering stylish pieces inspired by urban culture, streetwear, and current trends."
+                       Foreground="#CCCCCC"
+                       FontSize="18"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,30"/>
+
+
+                <!-- SECTION 2 -->
+                <TextBlock Text="Our Mission"
+                       Foreground="White"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Margin="0,0,0,10"/>
+
+                <TextBlock Text="Our mission is to help every person feel confident through clothing. Whether it's casual wear, accessories, or bold statement pieces — Blaze Wear provides high-quality and modern items for people who want to stand out."
+                       Foreground="#CCCCCC"
+                       FontSize="18"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,30"/>
+
+
+                <!-- SECTION 3 -->
+                <TextBlock Text="Our Values"
+                       Foreground="White"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Margin="0,0,0,10"/>
+
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="• Creativity and Innovation" Foreground="#CCCCCC" FontSize="18" Margin="0,5"/>
+                    <TextBlock Text="• Confidence and Self-expression" Foreground="#CCCCCC" FontSize="18" Margin="0,5"/>
+                    <TextBlock Text="• High-quality materials" Foreground="#CCCCCC" FontSize="18" Margin="0,5"/>
+                    <TextBlock Text="• Affordable fashion" Foreground="#CCCCCC" FontSize="18" Margin="0,5"/>
+                </StackPanel>
+
+
+                <!-- SECTION 4 -->
+                <TextBlock Text="Contact Us"
+                       Foreground="White"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Margin="0,20,0,10"/>
+
+                <TextBlock Text="Email: support@blazewear.com"
+                       Foreground="#CCCCCC"
+                       FontSize="18"
+                       Margin="0,5"/>
+
+                <TextBlock Text="Instagram: @BlazeWear"
+                       Foreground="#CCCCCC"
+                       FontSize="18"
+                       Margin="0,5"/>
+
+                <TextBlock Text="TikTok: @BlazeWearOfficial"
+                       Foreground="#CCCCCC"
+                       FontSize="18"
+                       Margin="0,5"/>
+
+            </StackPanel>
+        </ScrollViewer>
+
+    </Grid>
+</Window>
